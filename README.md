@@ -11,21 +11,18 @@
 
 ## Key Features
 
-- **Unified Hybrid Pool Routing:**
-  - **Auto Smart Pool (Recommended):** Routes through official Google AI Studio API keys first (zero Gmail risk), then seamlessly overflows to Anti-Ban protected Gemini Web Gmail sessions.
-  - **API Keys Only:** Strictly rotates official Google AI Studio API keys without touching browser sessions.
+- **Unified Hybrid Pool Routing & Smart 429 Failover:**
+  - **Auto Smart Pool (Recommended):** Routes through official Google AI Studio API keys first with automatic `65s` 429/quota cooldown failover, then seamlessly overflows to Anti-Ban protected Gemini Web Gmail sessions.
+  - **API Keys Only:** Rotates official Google AI Studio API keys with automatic Gemini 3.x / 4.x model alias normalization (`Gemini 4 Helium`, `Carbon`, `Neon`, `Hydrogen`, `Argon`, `Titanium`).
   - **Gemini Web Only:** Routes through verified Chrome Gmail sessions strictly governed by server-enforced Token Limits, Cooldown + Jitter, and Circuit Breaker protection.
-- **Server-Enforced Gemini Web Token Limits & Gmail Anti-Ban Guard:**
-  - Per-prompt token cap, daily token cap per Gmail, daily & hourly request caps, single-flight lock, random human pacing jitter, and escalating cool-off (`1x -> 2x -> 4x`) on Google rate-limit/captcha/redirect signals.
-  - Built-in safety presets: **Strict Anti-Ban**, **Balanced (Recommended)**, and **Higher Flow**.
-- **Warm Headless Chrome Pool & Parallel Multi-Gmail Rotation:**
-  - Keeps verified headless Chrome sessions warm between requests for fast turnaround and automatically releases profile locks before manual Chrome launches, account verification, or app exit.
-  - Synchronously reserves in-flight Gmail accounts so multi-chunk workloads cleanly split across multiple Gmail accounts in parallel without collisions.
-- **Zero-Conflict ReiyoDubber Studio Bridge (`Port 3000`):**
-  - Automatically avoids port `3001` (reserved for ReiyoDubber Studio) and publishes a local discovery beacon (`%LOCALAPPDATA%\ReiyoSuite\pool-router.json`) for instant one-click connection.
-  - Powers Transcribe, Translate, Read Screen OCR, Video Master, and Voice/Gender Detection directly from ReiyoDubber Studio with zero local Gemini API key required.
-- **Unified Suite Licensing:**
-  - Supports both hardware-bound `RPOOL-XXXX-XXXX-XXXX` keys and shared Ed25519 `RYR1-...` activation passes synced seamlessly with ReiyoDubber Studio.
+- **Live Telemetry & Studio Job Feed:**
+  - Real-time bottom **Engine Status Bar** tracks **Served Requests**, **Avg Latency (ms)**, **Credits Remaining**, **Tokens Used**, and the active **`API` / `WEB` route & recent job feed** persisted cleanly across restarts.
+- **Background System Tray & Zero-Throttling Mode:**
+  - Runs quietly in the Windows System Tray (`Show`, `Hide to System Tray`, `Quit`) with `backgroundThrottling: false`, graceful bridge shutdown with stale-beacon cleanup, and non-fatal crash guards so long **ReiyoDubber Studio** jobs never stall while minimized.
+- **Server-Enforced Gmail Anti-Ban Safety Guard:**
+  - Per-prompt token cap, daily token & request caps, hourly burst cap, single-flight lock, human pacing jitter, and escalating cool-off (`1x -> 2x -> 4x`) with **Strict**, **Balanced**, and **Higher Flow** presets.
+- **Zero-Conflict ReiyoDubber Studio Bridge (`Port 3000 / 3002 / 3003`):**
+  - Automatically avoids port `3001` (reserved for ReiyoDubber Studio), publishes a local discovery beacon (`%LOCALAPPDATA%\ReiyoSuite\pool-router.json`), and syncs unified Ed25519 `RYR1` / `RPOOL` activation passes cleanly across multi-port fallbacks.
 
 ---
 
@@ -34,8 +31,8 @@
 1. Download **`ReiyoPool-PRO-Setup-1.0.0.exe`** from the [Releases](../../releases/latest) page.
 2. Run the installer *(if Windows SmartScreen prompts, click **More info -> Run anyway**)*.
 3. Launch **ReiyoPool PRO** and activate your pass (or auto-sync your `RYR1` pass from ReiyoDubber Studio).
-4. Add one or more **Google AI Studio API Keys** (under the **API** tab) and/or sign in to verified **Gmail Accounts** (under the **Account** tab).
-5. Keep **ReiyoPool PRO** open (or minimized) while working in **ReiyoDubber Studio** — Studio connects automatically on `http://127.0.0.1:3000`.
+4. Add one or more **Google AI Studio API Keys** (**API** tab) and/or verified **Gmail Accounts** (**Account** tab).
+5. Keep **ReiyoPool PRO** open or minimized to the **System Tray** while working in **ReiyoDubber Studio** — Studio connects automatically.
 
 ---
 
@@ -57,7 +54,7 @@
 All endpoints bind strictly to `127.0.0.1` (never exposed to external networks):
 
 - `GET /api/health` — Bridge health, version (`2.7`), active port, and Gemini ping latency
-- `GET /api/router/status` — Live pool telemetry (API keys, safe/resting Gmail accounts, safety policy, routed request stats)
+- `GET /api/router/status` — Live pool telemetry (API keys, safe/resting Gmail accounts, safety policy, persisted requests/tokens/latency, recent job feed)
 - `POST /api/router/generate` — Unified multimodal content generation (text, audio, video, images)
 - `POST /api/router/transcribe-video` — End-to-end video transcription & Khmer/multilingual subtitle generation
 - `POST /api/router/translate` — Batched subtitle translation with automatic failover & cooldown pacing
@@ -67,12 +64,6 @@ All endpoints bind strictly to `127.0.0.1` (never exposed to external networks):
 ---
 
 ## Development & Building from Source
-
-### Prerequisites
-- **Node.js 20+** (LTS recommended)
-- **Google Chrome** installed on Windows (for Gemini Web account verification & headless routing)
-
-### Commands
 
 ```bash
 # Install dependencies
@@ -96,7 +87,7 @@ npm run electron:build
 ## Privacy & Security
 
 - **100% Local Execution:** Chrome profiles, API keys, safety counters, and license passes stay strictly on your local PC under `%APPDATA%` / `%LOCALAPPDATA%`.
-- **Clean Release Packaging:** `electron-builder` explicitly excludes `server/profiles/`, `server/router-pool.json`, `server/gemini-web-safety.json`, and `server/models-cache.json` so personal sessions and credentials are never bundled into installers.
+- **Clean Release Packaging:** `electron-builder` excludes `server/profiles/`, `server/router-pool.json`, `server/gemini-web-safety.json`, and `server/models-cache.json` so personal credentials and sessions are never bundled.
 
 ---
 
