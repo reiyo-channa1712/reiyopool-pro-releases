@@ -121,8 +121,8 @@ npm run electron:build
 ## Installer Verification (v1.1.0)
 
 - **Installer File:** `ReiyoPool-PRO-Setup-1.1.0.exe`
-- **Size:** `127.85 MB` (`134,064,910 bytes`)
-- **SHA-256:** `E9E12B3DD8E20443EAC5CDBA1CA04C7444D2E19A3B5F9D423BED587F3602D54A`
+- **Size:** `127.85 MB` (`134,064,873 bytes`)
+- **SHA-256:** `BE0A594F60AAB2336760CFB9FFFED2268A25CA0BF6AE78E73218C0826A892D58`
 
 ---
 
